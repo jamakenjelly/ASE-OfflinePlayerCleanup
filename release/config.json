@@ -1,0 +1,15 @@
+{
+  "OfflinePlayerCleanup": {
+    "Enabled": true,
+    "DebugMode": false,
+    "RemoveOfflineBodyAfterDays": 90,
+    "CheckIntervalSeconds": 60,
+    "MySQL": {
+      "Host": "127.0.0.1",
+      "Port": 3306,
+      "Username": "",
+      "Password": "",
+      "DatabaseName": "pvpasebody"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "OfflinePlayerCleanup": {
+    // Enables the plugin. Fully standalone - does not need PVPVE. Requires
+    // MySQL (below) to be configured; the plugin won't load without it,
+    // since tracking a player across every server in the cluster (online
+    // status, current map, last-online time) needs a database shared by
+    // every server, the same way PVPVE tracks its own cluster state.
+    //
+    // Applies to any sleeping player body on the map, not just PVE-tribe
+    // ones - there's no reliable way to tell PVE from PVP tribes without
+    // PVPVE's own tribe-mode tracking, so this plugin doesn't try to; it
+    // just removes long-offline bodies uniformly.
+    "Enabled": true,
+
+    // Logs every online player and offline body found on every check
+    // (every CheckIntervalSeconds) - useful to confirm this is working,
+    // but noisy on a busy server since it repeats for every online
+    // player every check. Off by default; actual body removals and
+    // possible-ID-collision warnings always log regardless of this.
+    "DebugMode": false,
+
+    // Removes a sleeping body after its owner has been offline this many
+    // consecutive days.
+    "RemoveOfflineBodyAfterDays": 90,
+
+    // How often (in seconds) to check online players and offline bodies.
+    "CheckIntervalSeconds": 60,
+
+    // Same MySQL server every other server in the cluster uses (can be the
+    // same database PVPVE uses, or its own - this plugin creates and owns
+    // its own table, offline_player_cleanup_players, either way). Requires
+    // libmysql.dll, libssl-1_1-x64.dll and libcrypto-1_1-x64.dll (same
+    // MySQL version) copied next to OfflinePlayerCleanup.dll - copy them
+    // from the PVPVE plugin folder if this cluster already has PVPVE's
+    // MySQL set up.
+    "MySQL": {
+      "Host": "127.0.0.1",
+      "Port": 3306,
+      "Username": "",
+      "Password": "",
+      "DatabaseName": ""
+    }
+  }
+}

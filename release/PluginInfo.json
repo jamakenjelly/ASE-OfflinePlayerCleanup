@@ -1,0 +1,6 @@
+{
+  "FullName": "OfflinePlayerCleanup",
+  "Description": "Automatically removes a sleeping player body after too many offline days, or immediately if the player transferred to another map. Tracks online/offline status, current map, and last-online time in a shared MySQL table across the cluster. Requires libmysql.dll, libssl-1_1-x64.dll and libcrypto-1_1-x64.dll next to the DLL.",
+  "Version": 1.0,
+  "MinApiVersion": 3.56
+}
